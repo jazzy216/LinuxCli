@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UBUNTU // DARK FIRE REFERENCE</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #111520;
+    --bg3: #161b26;
+    --accent: #00ff88;
+    --accent2: #00ccff;
+    --accent3: #ff4466;
+    --text: #c8d0e0;
+    --text-dim: #5a6480;
+    --border: #1e2a3a;
+    --glow: 0 0 12px rgba(0,255,136,0.4);
+    --glow2: 0 0 12px rgba(0,204,255,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,136,0.012) 2px, rgba(0,255,136,0.012) 4px);
+    overflow-x: hidden;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0,0,0,0.08) 3px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  header {
+    padding: 2rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    animation: scan 3s ease-in-out infinite;
+  }
+
+  @keyframes scan {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    color: var(--accent);
+    box-shadow: var(--glow);
+    animation: pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(0,255,136,0.3); }
+    50% { box-shadow: 0 0 20px rgba(0,255,136,0.7); }
+  }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-shadow: var(--glow);
+  }
+
+  .subtitle {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+    padding-left: 3.2rem;
+  }
+
+  /* Tab Nav */
+  .tab-nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 0 0.5rem;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    text-shadow: var(--glow);
+  }
+
+  /* Content */
+  .tab-content { display: none; padding: 1rem; }
+  .tab-content.active { display: block; }
+
+  /* Search bar */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+
+  .search-wrap::before {
+    content: '>';
+    position: absolute;
+    left: 0.75rem; top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 0.8rem;
+    pointer-events: none;
+  }
+
+  #search {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.6rem 0.75rem 0.6rem 1.75rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  #search:focus {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
+
+  #search::placeholder { color: var(--text-dim); }
+
+  /* Section */
+  .section { margin-bottom: 1.5rem; }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-title::before {
+    content: '//';
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 300;
+  }
+
+  /* Command card */
+  .cmd-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .cmd-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--bg3);
+    padding: 0.55rem 0.75rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .cmd-card:hover {
+    border-left-color: var(--accent);
+    background: var(--bg3);
+  }
+
+  .cmd-card.copied {
+    border-left-color: var(--accent);
+    background: rgba(0,255,136,0.06);
+  }
+
+  .cmd-top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .cmd {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    flex: 1;
+    word-break: break-all;
+  }
+
+  .copy-hint {
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    opacity: 0;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+
+  .cmd-card:hover .copy-hint { opacity: 1; }
+  .cmd-card.copied .copy-hint { opacity: 1; color: var(--accent); }
+
+  .desc {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent2);
+    padding: 0.1rem 0.35rem;
+    margin-top: 0.15rem;
+  }
+
+  .tag.danger { background: var(--accent3); }
+  .tag.tip { background: var(--accent); color: var(--bg); }
+
+  /* Tip / info blocks */
+  .tip-block {
+    background: rgba(0,204,255,0.05);
+    border-left: 3px solid var(--accent2);
+    padding: 0.65rem 0.75rem;
+    font-size: 0.68rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .tip-block .tip-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+  }
+
+  .tip-block code {
+    color: var(--accent);
+    background: rgba(0,255,136,0.08);
+    padding: 0.05rem 0.3rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+  }
+
+  /* Warn block */
+  .warn-block {
+    background: rgba(255,68,102,0.06);
+    border-left: 3px solid var(--accent3);
+    padding: 0.65rem 0.75rem;
+    font-size: 0.68rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .warn-block .warn-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--accent3);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+  }
+
+  /* Config file display */
+  .config-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 0.75rem;
+    font-size: 0.68rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .config-block .cfg-comment { color: var(--text-dim); }
+  .config-block .cfg-key { color: var(--accent2); }
+  .config-block .cfg-val { color: var(--accent); }
+  .config-block .cfg-str { color: #ffaa44; }
+
+  .config-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  /* Progress / step indicator */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    counter-reset: step;
+  }
+
+  .step {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    counter-increment: step;
+  }
+
+  .step-num {
+    background: var(--bg3);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    width: 1.5rem; height: 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: var(--glow);
+  }
+
+  .step-body { flex: 1; }
+
+  .step-title {
+    font-size: 0.7rem;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .step-desc {
+    font-size: 0.63rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .step-desc code {
+    color: var(--accent);
+    background: rgba(0,255,136,0.07);
+    padding: 0.05rem 0.3rem;
+    font-size: 0.68rem;
+  }
+
+  /* Keyboard shortcut badges */
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+
+  .shortcut-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .kbd {
+    display: inline-flex;
+    gap: 0.2rem;
+    flex-wrap: wrap;
+  }
+
+  .key {
+    background: var(--bg3);
+    border: 1px solid var(--text-dim);
+    color: var(--text);
+    font-size: 0.6rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+  }
+
+  .shortcut-desc {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer span { color: var(--accent); }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(3rem);
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.5rem 1.2rem;
+    transition: transform 0.2s;
+    z-index: 10000;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Hide on search */
+  .cmd-card.hidden, .section.hidden { display: none; }
+
+  @media (min-width: 600px) {
+    .cmd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+    .shortcut-grid { grid-template-columns: 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo-icon">🔥</div>
+    <div>
+      <h1>UBUNTU // DARK FIRE REFERENCE</h1>
+    </div>
+  </div>
+  <div class="subtitle">CLI Cheat Sheet + Customization Guide // Dark Fire Security</div>
+</header>
+
+<nav class="tab-nav" id="tabNav">
+  <button class="tab-btn active" data-tab="cli">CLI Essentials</button>
+  <button class="tab-btn" data-tab="files">Files & Perms</button>
+  <button class="tab-btn" data-tab="net">Network</button>
+  <button class="tab-btn" data-tab="proc">Processes</button>
+  <button class="tab-btn" data-tab="pkg">Packages</button>
+  <button class="tab-btn" data-tab="custom">Customization</button>
+  <button class="tab-btn" data-tab="bash">Bash Tips</button>
+  <button class="tab-btn" data-tab="shortcuts">Shortcuts</button>
+</nav>
+
+<div id="toast">// COPIED</div>
+
+<!-- CLI ESSENTIALS -->
+<div class="tab-content active" id="tab-cli">
+  <div class="search-wrap">
+    <input id="search" type="text" placeholder="filter commands..." autocomplete="off" spellcheck="false">
+  </div>
+
+  <div class="section">
+    <div class="section-title">Navigation</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="pwd">
+        <div class="cmd-top"><span class="cmd">pwd</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Print working directory</div>
+      </div>
+      <div class="cmd-card" data-cmd="cd ~">
+        <div class="cmd-top"><span class="cmd">cd ~</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Go to home directory</div>
+      </div>
+      <div class="cmd-card" data-cmd="cd -">
+        <div class="cmd-top"><span class="cmd">cd -</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Go back to previous directory</div>
+      </div>
+      <div class="cmd-card" data-cmd="ls -lah">
+        <div class="cmd-top"><span class="cmd">ls -lah</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">List files with sizes, hidden files, human-readable</div>
+      </div>
+      <div class="cmd-card" data-cmd="ls -lt | head">
+        <div class="cmd-top"><span class="cmd">ls -lt | head</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">10 most recently modified files</div>
+      </div>
+      <div class="cmd-card" data-cmd="tree -L 2">
+        <div class="cmd-top"><span class="cmd">tree -L 2</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Visual directory tree, 2 levels deep</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">History & Search</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="history | grep ssh">
+        <div class="cmd-top"><span class="cmd">history | grep ssh</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Search command history for "ssh"</div>
+      </div>
+      <div class="cmd-card" data-cmd="Ctrl+R">
+        <div class="cmd-top"><span class="cmd">Ctrl+R</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Reverse interactive history search</div>
+      </div>
+      <div class="cmd-card" data-cmd="!!">
+        <div class="cmd-top"><span class="cmd">!!</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Repeat last command</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo !!">
+        <div class="cmd-top"><span class="cmd">sudo !!</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Run last command as root</div>
+        <span class="tag">useful</span>
+      </div>
+      <div class="cmd-card" data-cmd="!ssh">
+        <div class="cmd-top"><span class="cmd">!ssh</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Run most recent command starting with "ssh"</div>
+      </div>
+      <div class="cmd-card" data-cmd="HISTSIZE=10000">
+        <div class="cmd-top"><span class="cmd">HISTSIZE=10000</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Expand history size (put in .bashrc)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Output & Piping</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="command | tee output.txt">
+        <div class="cmd-top"><span class="cmd">command | tee output.txt</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Print AND save output simultaneously</div>
+      </div>
+      <div class="cmd-card" data-cmd="command 2>&1 | less">
+        <div class="cmd-top"><span class="cmd">command 2>&1 | less</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Pipe stdout + stderr into pager</div>
+      </div>
+      <div class="cmd-card" data-cmd="command > file.txt 2>&1">
+        <div class="cmd-top"><span class="cmd">command > file.txt 2>&1</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Redirect stdout and stderr to file</div>
+      </div>
+      <div class="cmd-card" data-cmd="command >> file.txt">
+        <div class="cmd-top"><span class="cmd">command >> file.txt</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Append output to file (don't overwrite)</div>
+      </div>
+      <div class="cmd-card" data-cmd="xargs -I{} echo {}">
+        <div class="cmd-top"><span class="cmd">xargs -I{} echo {}</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Pass stdin as arguments with placeholder</div>
+      </div>
+      <div class="cmd-card" data-cmd="watch -n 2 df -h">
+        <div class="cmd-top"><span class="cmd">watch -n 2 df -h</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Repeat command every 2 seconds live</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Text Manipulation</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="grep -rn 'pattern' /path">
+        <div class="cmd-top"><span class="cmd">grep -rn 'pattern' /path</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Recursive grep with line numbers</div>
+      </div>
+      <div class="cmd-card" data-cmd="grep -v 'exclude' file">
+        <div class="cmd-top"><span class="cmd">grep -v 'exclude' file</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Print lines NOT matching pattern</div>
+      </div>
+      <div class="cmd-card" data-cmd="awk '{print $1, $3}' file">
+        <div class="cmd-top"><span class="cmd">awk '{print $1, $3}' file</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Print columns 1 and 3</div>
+      </div>
+      <div class="cmd-card" data-cmd="sed -i 's/old/new/g' file">
+        <div class="cmd-top"><span class="cmd">sed -i 's/old/new/g' file</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">In-place find and replace</div>
+      </div>
+      <div class="cmd-card" data-cmd="cut -d':' -f1 /etc/passwd">
+        <div class="cmd-top"><span class="cmd">cut -d':' -f1 /etc/passwd</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Cut field 1 using ':' as delimiter</div>
+      </div>
+      <div class="cmd-card" data-cmd="sort | uniq -c | sort -rn">
+        <div class="cmd-top"><span class="cmd">sort | uniq -c | sort -rn</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Count occurrences, sort by frequency</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILES & PERMISSIONS -->
+<div class="tab-content" id="tab-files">
+  <div class="section">
+    <div class="section-title">File Operations</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="cp -r src/ dest/">
+        <div class="cmd-top"><span class="cmd">cp -r src/ dest/</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Copy directory recursively</div>
+      </div>
+      <div class="cmd-card" data-cmd="mv file.txt ~/backups/">
+        <div class="cmd-top"><span class="cmd">mv file.txt ~/backups/</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Move/rename file</div>
+      </div>
+      <div class="cmd-card" data-cmd="rm -rf /path/to/dir">
+        <div class="cmd-top"><span class="cmd">rm -rf /path/to/dir</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Remove directory and all contents</div>
+        <span class="tag danger">destructive</span>
+      </div>
+      <div class="cmd-card" data-cmd="find / -name '*.log' 2>/dev/null">
+        <div class="cmd-top"><span class="cmd">find / -name '*.log' 2>/dev/null</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Find all .log files, suppress errors</div>
+      </div>
+      <div class="cmd-card" data-cmd="find . -newer file.txt">
+        <div class="cmd-top"><span class="cmd">find . -newer file.txt</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Files modified more recently than file.txt</div>
+      </div>
+      <div class="cmd-card" data-cmd="find . -size +100M">
+        <div class="cmd-top"><span class="cmd">find . -size +100M</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Find files larger than 100MB</div>
+      </div>
+      <div class="cmd-card" data-cmd="ln -s /path/to/real link-name">
+        <div class="cmd-top"><span class="cmd">ln -s /path/to/real link-name</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Create a symbolic link</div>
+      </div>
+      <div class="cmd-card" data-cmd="rsync -avz src/ user@host:dst/">
+        <div class="cmd-top"><span class="cmd">rsync -avz src/ user@host:dst/</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Sync local to remote, verbose, compressed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Permissions</div>
+    <div class="tip-block">
+      <span class="tip-label">// How chmod works</span>
+      Permissions: <code>rwxrwxrwx</code> = owner / group / others<br>
+      Numbers: <code>r=4, w=2, x=1</code> → add them up per group<br>
+      Example: <code>chmod 755</code> = owner rwx, group rx, others rx
+    </div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="chmod 755 script.sh">
+        <div class="cmd-top"><span class="cmd">chmod 755 script.sh</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Owner: read/write/exec. Others: read/exec</div>
+      </div>
+      <div class="cmd-card" data-cmd="chmod +x script.sh">
+        <div class="cmd-top"><span class="cmd">chmod +x script.sh</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Add execute permission for all</div>
+      </div>
+      <div class="cmd-card" data-cmd="chmod -R 644 /path">
+        <div class="cmd-top"><span class="cmd">chmod -R 644 /path</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Recursively set files to 644</div>
+      </div>
+      <div class="cmd-card" data-cmd="chown -R jazzy:jazzy /path">
+        <div class="cmd-top"><span class="cmd">chown -R jazzy:jazzy /path</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Change owner and group recursively</div>
+      </div>
+      <div class="cmd-card" data-cmd="ls -la | grep '^d'">
+        <div class="cmd-top"><span class="cmd">ls -la | grep '^d'</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">List only directories</div>
+      </div>
+      <div class="cmd-card" data-cmd="stat file.txt">
+        <div class="cmd-top"><span class="cmd">stat file.txt</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Full file info: size, perms, timestamps</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Disk Space</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="df -h">
+        <div class="cmd-top"><span class="cmd">df -h</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Disk usage by filesystem, human-readable</div>
+      </div>
+      <div class="cmd-card" data-cmd="du -sh *">
+        <div class="cmd-top"><span class="cmd">du -sh *</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Size of each item in current directory</div>
+      </div>
+      <div class="cmd-card" data-cmd="du -sh /* 2>/dev/null | sort -rh | head -10">
+        <div class="cmd-top"><span class="cmd">du -sh /* 2>/dev/null | sort -rh | head -10</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Top 10 largest directories from root</div>
+        <span class="tag tip">useful</span>
+      </div>
+      <div class="cmd-card" data-cmd="ncdu /">
+        <div class="cmd-top"><span class="cmd">ncdu /</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Interactive disk usage explorer (install: apt install ncdu)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NETWORK -->
+<div class="tab-content" id="tab-net">
+  <div class="section">
+    <div class="section-title">Status & Info</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="ip a">
+        <div class="cmd-top"><span class="cmd">ip a</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Show all network interfaces and IPs</div>
+      </div>
+      <div class="cmd-card" data-cmd="ip r">
+        <div class="cmd-top"><span class="cmd">ip r</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Show routing table</div>
+      </div>
+      <div class="cmd-card" data-cmd="ss -tulnp">
+        <div class="cmd-top"><span class="cmd">ss -tulnp</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Open ports + listening processes (replaces netstat)</div>
+        <span class="tag tip">security</span>
+      </div>
+      <div class="cmd-card" data-cmd="ping -c 4 1.1.1.1">
+        <div class="cmd-top"><span class="cmd">ping -c 4 1.1.1.1</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Ping 4 times then stop</div>
+      </div>
+      <div class="cmd-card" data-cmd="traceroute 8.8.8.8">
+        <div class="cmd-top"><span class="cmd">traceroute 8.8.8.8</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Trace route to destination</div>
+      </div>
+      <div class="cmd-card" data-cmd="curl -I https://example.com">
+        <div class="cmd-top"><span class="cmd">curl -I https://example.com</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Fetch HTTP headers only</div>
+      </div>
+      <div class="cmd-card" data-cmd="curl ifconfig.me">
+        <div class="cmd-top"><span class="cmd">curl ifconfig.me</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Get your public IP address</div>
+      </div>
+      <div class="cmd-card" data-cmd="nmap -sV -p 22,80,443 192.168.1.0/24">
+        <div class="cmd-top"><span class="cmd">nmap -sV -p 22,80,443 192.168.1.0/24</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Scan subnet for common ports + service versions</div>
+        <span class="tag tip">pentesting</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">SSH</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="ssh user@host -p 22">
+        <div class="cmd-top"><span class="cmd">ssh user@host -p 22</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Connect via SSH</div>
+      </div>
+      <div class="cmd-card" data-cmd="ssh-keygen -t ed25519 -C 'label'">
+        <div class="cmd-top"><span class="cmd">ssh-keygen -t ed25519 -C 'label'</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Generate modern ed25519 keypair</div>
+        <span class="tag tip">recommended</span>
+      </div>
+      <div class="cmd-card" data-cmd="ssh-copy-id user@host">
+        <div class="cmd-top"><span class="cmd">ssh-copy-id user@host</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Push your public key to remote host</div>
+      </div>
+      <div class="cmd-card" data-cmd="ssh -L 8080:localhost:80 user@host">
+        <div class="cmd-top"><span class="cmd">ssh -L 8080:localhost:80 user@host</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Local port forward: localhost:8080 → host:80</div>
+      </div>
+      <div class="cmd-card" data-cmd="ssh -D 1080 user@host">
+        <div class="cmd-top"><span class="cmd">ssh -D 1080 user@host</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Dynamic SOCKS5 proxy on port 1080</div>
+      </div>
+      <div class="cmd-card" data-cmd="scp file.txt user@host:~/dest/">
+        <div class="cmd-top"><span class="cmd">scp file.txt user@host:~/dest/</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Secure copy file to remote</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Firewall (UFW)</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="sudo ufw status verbose">
+        <div class="cmd-top"><span class="cmd">sudo ufw status verbose</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Show firewall rules and status</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo ufw allow 22/tcp">
+        <div class="cmd-top"><span class="cmd">sudo ufw allow 22/tcp</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Allow SSH through firewall</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo ufw deny 23">
+        <div class="cmd-top"><span class="cmd">sudo ufw deny 23</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Block Telnet port</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo ufw delete allow 80">
+        <div class="cmd-top"><span class="cmd">sudo ufw delete allow 80</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Remove a rule</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESSES -->
+<div class="tab-content" id="tab-proc">
+  <div class="section">
+    <div class="section-title">Monitoring</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="htop">
+        <div class="cmd-top"><span class="cmd">htop</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Interactive process monitor (install if missing)</div>
+        <span class="tag tip">install first</span>
+      </div>
+      <div class="cmd-card" data-cmd="ps aux | grep process">
+        <div class="cmd-top"><span class="cmd">ps aux | grep process</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Search running processes</div>
+      </div>
+      <div class="cmd-card" data-cmd="top -o %MEM">
+        <div class="cmd-top"><span class="cmd">top -o %MEM</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Sort top by memory usage</div>
+      </div>
+      <div class="cmd-card" data-cmd="pgrep -a nginx">
+        <div class="cmd-top"><span class="cmd">pgrep -a nginx</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Find PID(s) of nginx processes</div>
+      </div>
+      <div class="cmd-card" data-cmd="lsof -i :8080">
+        <div class="cmd-top"><span class="cmd">lsof -i :8080</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">What process is using port 8080?</div>
+        <span class="tag tip">useful</span>
+      </div>
+      <div class="cmd-card" data-cmd="free -h">
+        <div class="cmd-top"><span class="cmd">free -h</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">RAM and swap usage, human-readable</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Control</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="kill -9 PID">
+        <div class="cmd-top"><span class="cmd">kill -9 PID</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Force-kill a process by PID</div>
+        <span class="tag danger">force</span>
+      </div>
+      <div class="cmd-card" data-cmd="pkill -f process-name">
+        <div class="cmd-top"><span class="cmd">pkill -f process-name</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Kill all processes matching name</div>
+      </div>
+      <div class="cmd-card" data-cmd="command &">
+        <div class="cmd-top"><span class="cmd">command &</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Run command in background</div>
+      </div>
+      <div class="cmd-card" data-cmd="nohup command &">
+        <div class="cmd-top"><span class="cmd">nohup command &</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Run command immune to hangup (persists after logout)</div>
+      </div>
+      <div class="cmd-card" data-cmd="jobs">
+        <div class="cmd-top"><span class="cmd">jobs</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">List background jobs in current session</div>
+      </div>
+      <div class="cmd-card" data-cmd="fg %1">
+        <div class="cmd-top"><span class="cmd">fg %1</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Bring job 1 to foreground</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Systemd Services</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="sudo systemctl status docker">
+        <div class="cmd-top"><span class="cmd">sudo systemctl status docker</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Check service status</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo systemctl start|stop|restart nginx">
+        <div class="cmd-top"><span class="cmd">sudo systemctl start|stop|restart nginx</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Start, stop, or restart a service</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo systemctl enable --now docker">
+        <div class="cmd-top"><span class="cmd">sudo systemctl enable --now docker</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Enable service at boot AND start it now</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo journalctl -fu docker">
+        <div class="cmd-top"><span class="cmd">sudo journalctl -fu docker</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Follow live logs for a service</div>
+        <span class="tag tip">debug</span>
+      </div>
+      <div class="cmd-card" data-cmd="sudo journalctl -b0 -p err">
+        <div class="cmd-top"><span class="cmd">sudo journalctl -b0 -p err</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Errors from current boot only</div>
+      </div>
+      <div class="cmd-card" data-cmd="systemctl list-units --failed">
+        <div class="cmd-top"><span class="cmd">systemctl list-units --failed</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Show all failed services</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<div class="tab-content" id="tab-pkg">
+  <div class="section">
+    <div class="section-title">APT Package Manager</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="sudo apt update && sudo apt upgrade -y">
+        <div class="cmd-top"><span class="cmd">sudo apt update && sudo apt upgrade -y</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Update package lists and upgrade all packages</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo apt install package-name">
+        <div class="cmd-top"><span class="cmd">sudo apt install package-name</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Install a package</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo apt remove package-name">
+        <div class="cmd-top"><span class="cmd">sudo apt remove package-name</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Remove a package (keep config files)</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo apt purge package-name">
+        <div class="cmd-top"><span class="cmd">sudo apt purge package-name</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Remove package AND config files</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo apt autoremove">
+        <div class="cmd-top"><span class="cmd">sudo apt autoremove</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Remove orphaned packages no longer needed</div>
+      </div>
+      <div class="cmd-card" data-cmd="apt search package-name">
+        <div class="cmd-top"><span class="cmd">apt search package-name</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Search for a package</div>
+      </div>
+      <div class="cmd-card" data-cmd="apt show package-name">
+        <div class="cmd-top"><span class="cmd">apt show package-name</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Show package details and dependencies</div>
+      </div>
+      <div class="cmd-card" data-cmd="dpkg -l | grep package">
+        <div class="cmd-top"><span class="cmd">dpkg -l | grep package</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Check if package is installed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Snap & Flatpak</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="snap find app-name">
+        <div class="cmd-top"><span class="cmd">snap find app-name</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Search Snap Store</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo snap install app-name">
+        <div class="cmd-top"><span class="cmd">sudo snap install app-name</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Install a Snap package</div>
+      </div>
+      <div class="cmd-card" data-cmd="snap list">
+        <div class="cmd-top"><span class="cmd">snap list</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">List installed Snaps</div>
+      </div>
+      <div class="cmd-card" data-cmd="flatpak install flathub app.id">
+        <div class="cmd-top"><span class="cmd">flatpak install flathub app.id</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Install Flatpak from Flathub</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Essential Security Tools (apt)</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="sudo apt install -y nmap netcat-openbsd tcpdump wireshark curl wget git htop ncdu tree">
+        <div class="cmd-top"><span class="cmd">sudo apt install -y nmap netcat-openbsd tcpdump wireshark curl wget git htop ncdu tree</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">One-liner: core security + utility toolkit</div>
+        <span class="tag tip">starter kit</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOMIZATION -->
+<div class="tab-content" id="tab-custom">
+  <div class="section">
+    <div class="section-title">Oh My Posh (Prompt)</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Install Oh My Posh</div>
+          <div class="step-desc">
+            <code>curl -s https://ohmyposh.dev/install.sh | bash -s</code><br>
+            Installs to <code>~/.local/bin/oh-my-posh</code>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Install a Nerd Font</div>
+          <div class="step-desc">
+            Download JetBrainsMono Nerd Font from <code>nerdfonts.com</code>, extract to <code>~/.local/share/fonts/</code>, then run <code>fc-cache -fv</code>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Add to ~/.bashrc</div>
+          <div class="step-desc">
+            <code>eval "$(oh-my-posh init bash --config ~/.config/ohmyposh/theme.json)"</code>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Browse themes</div>
+          <div class="step-desc">
+            <code>oh-my-posh font install</code> then try: <code>eval "$(oh-my-posh init bash --config $(brew --prefix oh-my-posh)/themes/agnoster.omp.json)"</code><br>
+            or preview at <code>ohmyposh.dev/docs/themes</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">~/.bashrc Power-ups</div>
+    <div class="config-block">
+      <span class="config-label">// ~/.bashrc — add at the bottom</span>
+      <span class="cfg-comment"># Better history</span><br>
+      <span class="cfg-key">HISTSIZE</span>=<span class="cfg-val">10000</span><br>
+      <span class="cfg-key">HISTFILESIZE</span>=<span class="cfg-val">20000</span><br>
+      <span class="cfg-key">HISTCONTROL</span>=<span class="cfg-val">ignoredups:erasedups</span><br>
+      <span class="cfg-key">shopt -s histappend</span><br><br>
+      <span class="cfg-comment"># Better ls</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">ls</span>=<span class="cfg-str">'ls --color=auto'</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">ll</span>=<span class="cfg-str">'ls -lah'</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">la</span>=<span class="cfg-str">'ls -A'</span><br><br>
+      <span class="cfg-comment"># Navigation shortcuts</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">..</span>=<span class="cfg-str">'cd ..'</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">...</span>=<span class="cfg-str">'cd ../..'</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">~</span>=<span class="cfg-str">'cd ~'</span><br><br>
+      <span class="cfg-comment"># Safety nets</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">rm</span>=<span class="cfg-str">'rm -i'</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">cp</span>=<span class="cfg-str">'cp -i'</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">mv</span>=<span class="cfg-str">'mv -i'</span><br><br>
+      <span class="cfg-comment"># Network quick check</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">ports</span>=<span class="cfg-str">'ss -tulnp'</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">myip</span>=<span class="cfg-str">'curl -s ifconfig.me'</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">localip</span>=<span class="cfg-str">"ip -4 a | grep -oP '(?<=inet )[\d.]+' | head -1"</span><br><br>
+      <span class="cfg-comment"># Docker shortcuts</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">dps</span>=<span class="cfg-str">'docker ps'</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">dpa</span>=<span class="cfg-str">'docker ps -a'</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">dlog</span>=<span class="cfg-str">'docker logs -f'</span><br>
+      <span class="cfg-key">alias</span> <span class="cfg-val">dex</span>=<span class="cfg-str">'docker exec -it'</span>
+    </div>
+    <div class="cmd-grid" style="margin-top:0.5rem">
+      <div class="cmd-card" data-cmd="source ~/.bashrc">
+        <div class="cmd-top"><span class="cmd">source ~/.bashrc</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Reload config without restarting terminal</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Terminal Emulators Worth Installing</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="sudo apt install kitty">
+        <div class="cmd-top"><span class="cmd">sudo apt install kitty</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Kitty: GPU-accelerated, fast, highly configurable</div>
+        <span class="tag tip">recommended</span>
+      </div>
+      <div class="cmd-card" data-cmd="sudo apt install alacritty">
+        <div class="cmd-top"><span class="cmd">sudo apt install alacritty</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Alacritty: minimal, Rust-based, blazing fast</div>
+      </div>
+      <div class="cmd-card" data-cmd="sudo apt install tilix">
+        <div class="cmd-top"><span class="cmd">sudo apt install tilix</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Tilix: GTK tiling terminal with good split pane support</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">tmux — Terminal Multiplexer</div>
+    <div class="tip-block">
+      <span class="tip-label">// What is tmux?</span>
+      tmux lets you split one terminal into many panes, keep sessions alive after disconnect, and attach from another machine. Essential for server work on jukebox.
+    </div>
+    <div class="config-block">
+      <span class="config-label">// ~/.tmux.conf — minimal power config</span>
+      <span class="cfg-comment"># Better prefix (Ctrl+A instead of Ctrl+B)</span><br>
+      <span class="cfg-key">unbind</span> <span class="cfg-val">C-b</span><br>
+      <span class="cfg-key">set -g prefix</span> <span class="cfg-val">C-a</span><br>
+      <span class="cfg-key">bind</span> <span class="cfg-val">C-a send-prefix</span><br><br>
+      <span class="cfg-comment"># Split panes with | and -</span><br>
+      <span class="cfg-key">bind</span> <span class="cfg-val">|</span> <span class="cfg-str">split-window -h</span><br>
+      <span class="cfg-key">bind</span> <span class="cfg-val">-</span> <span class="cfg-str">split-window -v</span><br><br>
+      <span class="cfg-comment"># Mouse support</span><br>
+      <span class="cfg-key">set -g mouse on</span><br><br>
+      <span class="cfg-comment"># 256 color support</span><br>
+      <span class="cfg-key">set -g default-terminal</span> <span class="cfg-str">"screen-256color"</span><br><br>
+      <span class="cfg-comment"># Start windows at 1 not 0</span><br>
+      <span class="cfg-key">set -g base-index</span> <span class="cfg-val">1</span>
+    </div>
+  </div>
+</div>
+
+<!-- BASH TIPS -->
+<div class="tab-content" id="tab-bash">
+  <div class="section">
+    <div class="section-title">Expansions & Tricks</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="mkdir -p project/{src,tests,docs}">
+        <div class="cmd-top"><span class="cmd">mkdir -p project/{src,tests,docs}</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Create multiple subdirs with brace expansion</div>
+        <span class="tag tip">trick</span>
+      </div>
+      <div class="cmd-card" data-cmd="echo file.{bak,orig,new}">
+        <div class="cmd-top"><span class="cmd">echo file.{bak,orig,new}</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Brace expansion: generates file.bak file.orig file.new</div>
+      </div>
+      <div class="cmd-card" data-cmd="cp config.txt{,.bak}">
+        <div class="cmd-top"><span class="cmd">cp config.txt{,.bak}</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Quick backup copy without retyping filename</div>
+        <span class="tag tip">trick</span>
+      </div>
+      <div class="cmd-card" data-cmd="for i in {1..10}; do echo $i; done">
+        <div class="cmd-top"><span class="cmd">for i in {1..10}; do echo $i; done</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Loop over a range of numbers</div>
+      </div>
+      <div class="cmd-card" data-cmd="$(command)">
+        <div class="cmd-top"><span class="cmd">$(command)</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Command substitution: insert output inline</div>
+      </div>
+      <div class="cmd-card" data-cmd='echo "Today: $(date +%Y-%m-%d)"'>
+        <div class="cmd-top"><span class="cmd">echo "Today: $(date +%Y-%m-%d)"</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Use command substitution in strings</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Useful One-liners</div>
+    <div class="cmd-grid">
+      <div class="cmd-card" data-cmd="diff <(ssh host1 cat file) <(ssh host2 cat file)">
+        <div class="cmd-top"><span class="cmd">diff &lt;(cmd1) &lt;(cmd2)</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Process substitution: diff output of two commands</div>
+        <span class="tag tip">advanced</span>
+      </div>
+      <div class="cmd-card" data-cmd="column -t -s',' file.csv | less -S">
+        <div class="cmd-top"><span class="cmd">column -t -s',' file.csv | less -S</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Render CSV as aligned table in terminal</div>
+      </div>
+      <div class="cmd-card" data-cmd="yes | command">
+        <div class="cmd-top"><span class="cmd">yes | command</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Auto-confirm all prompts</div>
+      </div>
+      <div class="cmd-card" data-cmd="time command">
+        <div class="cmd-top"><span class="cmd">time command</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Measure how long a command takes</div>
+      </div>
+      <div class="cmd-card" data-cmd="curl -fsSL https://url | bash">
+        <div class="cmd-top"><span class="cmd">curl -fsSL https://url | bash</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Download and execute script (review first!)</div>
+        <span class="tag danger">verify source</span>
+      </div>
+      <div class="cmd-card" data-cmd="tar -czf archive.tar.gz /path">
+        <div class="cmd-top"><span class="cmd">tar -czf archive.tar.gz /path</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Create compressed tar archive</div>
+      </div>
+      <div class="cmd-card" data-cmd="tar -xzf archive.tar.gz -C /dest">
+        <div class="cmd-top"><span class="cmd">tar -xzf archive.tar.gz -C /dest</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Extract tar archive to destination dir</div>
+      </div>
+      <div class="cmd-card" data-cmd="python3 -m http.server 8000">
+        <div class="cmd-top"><span class="cmd">python3 -m http.server 8000</span><span class="copy-hint">tap to copy</span></div>
+        <div class="desc">Quick HTTP file server in current directory</div>
+        <span class="tag tip">lab trick</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Scripting Snippets</div>
+    <div class="config-block">
+      <span class="config-label">// Minimal bash script skeleton</span>
+      <span class="cfg-str">#!/usr/bin/env bash</span><br>
+      <span class="cfg-key">set -euo pipefail</span> <span class="cfg-comment">  # exit on error, unset var, pipe fail</span><br>
+      <br>
+      <span class="cfg-comment"># Check if running as root</span><br>
+      <span class="cfg-key">if</span> [[ <span class="cfg-val">$EUID -ne 0</span> ]]; <span class="cfg-key">then</span><br>
+      &nbsp;&nbsp;<span class="cfg-val">echo "Run as root" && exit 1</span><br>
+      <span class="cfg-key">fi</span><br>
+      <br>
+      <span class="cfg-comment"># Check if arg provided</span><br>
+      <span class="cfg-key">if</span> [[ <span class="cfg-val">$# -eq 0</span> ]]; <span class="cfg-key">then</span><br>
+      &nbsp;&nbsp;<span class="cfg-val">echo "Usage: $0 &lt;arg&gt;" && exit 1</span><br>
+      <span class="cfg-key">fi</span><br>
+      <br>
+      <span class="cfg-key">TARGET</span>=<span class="cfg-str">"$1"</span><br>
+      <span class="cfg-val">echo "Running on: $TARGET"</span>
+    </div>
+  </div>
+</div>
+
+<!-- SHORTCUTS -->
+<div class="tab-content" id="tab-shortcuts">
+  <div class="section">
+    <div class="section-title">Terminal Keyboard Shortcuts</div>
+    <div class="shortcut-grid">
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Ctrl</span><span class="key">C</span></div>
+        <div class="shortcut-desc">Kill current process</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Ctrl</span><span class="key">Z</span></div>
+        <div class="shortcut-desc">Suspend (background) process</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Ctrl</span><span class="key">D</span></div>
+        <div class="shortcut-desc">EOF / logout</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Ctrl</span><span class="key">L</span></div>
+        <div class="shortcut-desc">Clear screen</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Ctrl</span><span class="key">A</span></div>
+        <div class="shortcut-desc">Jump to line start</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Ctrl</span><span class="key">E</span></div>
+        <div class="shortcut-desc">Jump to line end</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Ctrl</span><span class="key">U</span></div>
+        <div class="shortcut-desc">Clear from cursor to start</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Ctrl</span><span class="key">K</span></div>
+        <div class="shortcut-desc">Clear from cursor to end</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Ctrl</span><span class="key">W</span></div>
+        <div class="shortcut-desc">Delete previous word</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Alt</span><span class="key">B</span></div>
+        <div class="shortcut-desc">Move back one word</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Alt</span><span class="key">F</span></div>
+        <div class="shortcut-desc">Move forward one word</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Ctrl</span><span class="key">R</span></div>
+        <div class="shortcut-desc">Reverse history search</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">tmux Shortcuts (Prefix = Ctrl+A)</div>
+    <div class="shortcut-grid">
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Prefix</span><span class="key">c</span></div>
+        <div class="shortcut-desc">New window</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Prefix</span><span class="key">|</span></div>
+        <div class="shortcut-desc">Split vertically</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Prefix</span><span class="key">-</span></div>
+        <div class="shortcut-desc">Split horizontally</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Prefix</span><span class="key">arrows</span></div>
+        <div class="shortcut-desc">Navigate panes</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Prefix</span><span class="key">d</span></div>
+        <div class="shortcut-desc">Detach session</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Prefix</span><span class="key">[</span></div>
+        <div class="shortcut-desc">Scroll mode</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">tmux ls</span></div>
+        <div class="shortcut-desc">List sessions</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">tmux a</span></div>
+        <div class="shortcut-desc">Attach to last session</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Vim Survival Guide</div>
+    <div class="shortcut-grid">
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">i</span></div>
+        <div class="shortcut-desc">Enter insert mode</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">Esc</span></div>
+        <div class="shortcut-desc">Return to normal mode</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">:w</span></div>
+        <div class="shortcut-desc">Save file</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">:q!</span></div>
+        <div class="shortcut-desc">Force quit without saving</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">:wq</span></div>
+        <div class="shortcut-desc">Save and quit</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">/word</span></div>
+        <div class="shortcut-desc">Search forward</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">dd</span></div>
+        <div class="shortcut-desc">Delete current line</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">u</span></div>
+        <div class="shortcut-desc">Undo</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">gg</span></div>
+        <div class="shortcut-desc">Go to top of file</div>
+      </div>
+      <div class="shortcut-item">
+        <div class="kbd"><span class="key">G</span></div>
+        <div class="shortcut-desc">Go to bottom of file</div>
+      </div>
+    </div>
+    <div class="warn-block" style="margin-top:0.75rem">
+      <span class="warn-label">// Nano is easier for editing config files</span>
+      Use <code>nano /etc/file</code> instead of vim if you're not a vim user yet. <code>Ctrl+O</code> to save, <code>Ctrl+X</code> to exit.
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>// DARK FIRE SECURITY</span> — Ubuntu Reference v1.0 — Tap any command to copy
+</div>
+
+<script>
+  // Tab switching
+  document.getElementById('tabNav').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+
+  // Copy on click
+  const toast = document.getElementById('toast');
+  let toastTimer;
+
+  document.querySelectorAll('.cmd-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const cmd = card.dataset.cmd;
+      if (!cmd) return;
+      navigator.clipboard.writeText(cmd).then(() => {
+        card.classList.add('copied');
+        card.querySelector('.copy-hint').textContent = '// copied!';
+        clearTimeout(toastTimer);
+        toast.classList.add('show');
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+          card.classList.remove('copied');
+          card.querySelector('.copy-hint').textContent = 'tap to copy';
+        }, 1500);
+      });
+    });
+  });
+
+  // Search
+  document.getElementById('search').addEventListener('input', function() {
+    const q = this.value.toLowerCase();
+    document.querySelectorAll('#tab-cli .cmd-card').forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.classList.toggle('hidden', q && !text.includes(q));
+    });
+    document.querySelectorAll('#tab-cli .section').forEach(section => {
+      const visible = [...section.querySelectorAll('.cmd-card')].some(c => !c.classList.contains('hidden'));
+      section.classList.toggle('hidden', q && !visible);
+    });
+  });
+</script>
+</body>
+</html>
